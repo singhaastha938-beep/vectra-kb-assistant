@@ -20,5 +20,7 @@ class handler(BaseHTTPRequestHandler):
             if not question or len(question) > 500:
                 return self._send(400, {"error": "Question must be 1-500 characters."})
             self._send(200, answer(question))
-        except Exception:
-            self._send(500, {"error": "Something went wrong. Please raise a ticket."})
+                except Exception:
+                    import traceback
+                    traceback.print_exc()
+                    self._send(500, {"error": "Something went wrong. Please raise a ticket."})
